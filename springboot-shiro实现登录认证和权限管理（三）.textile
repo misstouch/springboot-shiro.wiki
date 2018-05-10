@@ -27,4 +27,4 @@ if (session!=null) {
       return new ModelAndView(reduri);
 }
 </code></pre>
-这里只是我自己的实现，不过通过获得subject的session,从session得到SavedRequest,然后我们可以从SavedRequest得到一开始我们想要访问的url，从而进行操作
+这里只是我自己的实现，不过通过获得subject的session,从session得到SavedRequest,然后我们可以从SavedRequest得到一开始我们想要访问的url，从而进行操作，其中Session session = subject.getSession(false)中false参数表示：如果当前没有创建session则返回null，反之Session session = subject.getSession(true)则表示：如果当前没有创建session对象会创建一个session

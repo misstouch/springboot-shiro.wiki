@@ -11,4 +11,6 @@
 * doGetAuthorizationInfo方法为授权方法，方法只有一个参数PrincipalCollection，该参数是用户信息集合，如果只有一个用户信息，则使用getPrimaryPrincipal时，返回该信息，如果存在多条用户信息，则取第一个返回（实质上随机的），在该方法中主要实现从缓存中查询用户的信息（包含权限信息），如果没有缓存则从数据库中进行查询
 * doGetAuthenticationInfo方法为登录认证方法，参数为AuthenticationToken，该参数是用于收集用户提交的身份（如用户名）及凭据（如密码），在此方法中使用身份凭证查询数据库，将数据库返回的信息使用SimpleAuthenticationInfo包装返回，无需自己手动比对密码是否一致，shiro会自己动进行比对
 
-3.新建ShiroConfig，作为shiro配置类，
+3.新建ShiroConfig，作为shiro配置类
+  * 配置authorizationAttributeSourceAdvisor bean开启shiro aop注解支持
+  * 配置shirFilter，创建map，向map中放入我们需要拦截的链接以及相关的拦截机制，anon--表示不进行拦截，authc--表示需要登录认证才能进行访问

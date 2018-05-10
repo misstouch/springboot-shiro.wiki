@@ -14,3 +14,17 @@
 3.新建ShiroConfig，作为shiro配置类
   * 配置authorizationAttributeSourceAdvisor bean开启shiro aop注解支持
   * 配置shirFilter，创建map，向map中放入我们需要拦截的链接以及相关的拦截机制，anon--表示不进行拦截，authc--表示需要登录认证才能进行访问
+
+
+4.在访问user的时候没有登录，会跳转到登录界面，登录成功之后如何从登录界面跳转到我一开始想要登录的user界面？
+<pre><code>
+Session session = subject.getSession(false);
+if (session!=null) {
+      SavedRequest savedRequest = (SavedRequest) session.getAttribute("shiroSavedRequest");
+      String url = savedRequest.getRequestUrl();
+      String[] reduris = url.split("/");
+      String reduri = reduris[reduris.length-1];
+      return new ModelAndView(reduri);
+}
+</code></pre>
+这里只是我自己的实现，不过通过获得subject的session,从session得到SavedRequest,然后我们可以从SavedRequest得到一开始我们想要访问的url，从而进行操作

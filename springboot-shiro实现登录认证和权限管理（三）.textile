@@ -1,0 +1,12 @@
+1.添加shiro依赖:
+    <pre><code>
+   <dependency>
+	<groupId>org.apache.shiro</groupId>
+	<artifactId>shiro-spring</artifactId>
+	<version>1.4.0</version>
+   </dependency>
+   </code></pre>
+
+2.新建realm继承AuthorizingRealm，实现其中doGetAuthorizationInfo和doGetAuthenticationInfo方法
+* doGetAuthorizationInfo方法为授权方法，方法只有一个参数PrincipalCollection，该参数是用户信息集合，在该方法中主要实现从缓存中查询用户的信息（包含权限信息），如果没有缓存则从数据库中进行查询
+* doGetAuthenticationInfo方法为登录认证方法，参数为AuthenticationToken，该参数是用于收集用户提交的身份（如用户名）及凭据（如密码），在此方法中使用身份凭证查询数据库，将数据库返回的信息使用SimpleAuthenticationInfo包装返回，无需自己手动比对密码是否一致，shiro会自己动进行比对

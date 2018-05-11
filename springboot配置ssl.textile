@@ -1,0 +1,8 @@
+1、需要一个证书，可以自己生成或者购买。下面是我们通过keytool自己生成。进入到代码的resource目录下
+生成命令： keytool -genkey -alias tomcat -storetype PKCS12 -keyalg RSA -keysize 2048 -keystore keystore.p12 -validity 3650
+
+2、在application.properites文件中配置
+server.ssl.key-store=classpath:keystore.p12   #p12的证书路径
+server.ssl.key-store-password=tomcat          #生成证书时输入的密码
+server.ssl.key-store-type=PKCS12              #固定写死
+server.ssl.key-alias=tomcat                   #固定写死
